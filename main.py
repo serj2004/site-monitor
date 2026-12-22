@@ -1,16 +1,20 @@
-# This is a sample Python script.
+import requests
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+def check(url):
+    try:
+        r = requests.get(url, timeout=10)
+    except requests.RequestException as e:
+        return False, f"нет ответа: {type(e).__name__}"
+    return r.status_code < 400, f"код {r.status_code}"
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+urls = ["https://www.saucedemo.com",
+    "https://www.automationexercise.com",
+    "https://www.noexistingsite.com"]
+count = 0
+for url in urls:
+    ok, info = check(url)
+    print("Работает" if ok else "Сбой", "-", url, "-", info)
+    if not ok:
+        count += 1
+print(f"Упало: {count} из {len(urls)}")
